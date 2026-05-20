@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Медицинский центр{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4">Добро пожаловать в Медицинский центр!</h1>
+    <p class="lead">Мы предоставляем качественные медицинские услуги с 2026 года.</p>
+    <hr class="my-4">
+    <p>Запишитесь на приём к лучшим специалистам города.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'services_list' %}" role="button">
+        <i class="fas fa-list"></i> Наши услуги
+    </a>
+    <a class="btn btn-success btn-lg" href="{% url 'register' %}" role="button">
+        <i class="fas fa-user-plus"></i> Записаться
+    </a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-user-md fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Опытные врачи</h5>
+                <p class="card-text">Более 50 специалистов высшей категории</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-clock fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Удобное расписание</h5>
+                <p class="card-text">Работаем без выходных с 8:00 до 20:00</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+                <h5 class="card-title">Современное оборудование</h5>
+                <p class="card-text">Новейшая диагностическая аппаратура</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

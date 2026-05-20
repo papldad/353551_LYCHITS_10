@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет врача{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-user-md"></i> Личный кабинет врача</h2>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ doctor.last_name }} {{ doctor.first_name }} {{ doctor.patronymic }}
+                </h5>
+                <p class="card-text">
+                    <strong>Отделение:</strong> {{ doctor.department.name }}<br>
+                    <strong>Категория:</strong> {{ doctor.category.name|default:"Не указана" }}<br>
+                    <strong>Специализации:</strong>
+                    {% for spec in doctor.specializations.all %}
+                    <span class="badge bg-primary">{{ spec.name }}</span>
+                    {% empty %}
+                    Не указаны
+                    {% endfor %}<br>
+                    <strong>Телефон:</strong> {{ doctor.phone }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-alt"></i> Расписание приемов</h5>
+            </div>
+            <div class="card-body">
+                {% if schedule %}
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Время</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for slot in schedule %}
+                        <tr>
+                            <td>{{ slot.date|date:"d/m/Y" }}</td>
+                            <td>{{ slot.start_time }} - {{ slot.end_time }}</td>
+                            <td>
+                                {% if slot.is_booked %}
+                                <span class="badge bg-danger">Занято</span>
+                                {% else %}
+                                <span class="badge bg-success">Свободно</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">Записей в расписании нет</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-users"></i> Записавшиеся клиенты</h5>
+            </div>
+            <div class="card-body">
+                {% if visits %}
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Клиент</th>
+                            <th>Услуга</th>
+                            <th>Дата</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for visit in visits %}
+                        <tr>
+                            <td>{{ visit.client.last_name }} {{ visit.client.first_name }}</td>
+                            <td>{{ visit.service.name }}</td>
+                            <td>{{ visit.visit_date|date:"d/m/Y" }}</td>
+                            <td>
+                                {% if visit.status == 'pending' %}
+                                <span class="badge bg-warning">Ожидание</span>
+                                {% elif visit.status == 'confirmed' %}
+                                <span class="badge bg-info">Подтверждено</span>
+                                {% elif visit.status == 'completed' %}
+                                <span class="badge bg-success">Завершено</span>
+                                {% else %}
+                                <span class="badge bg-danger">Отменено</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="alert alert-info mt-3">
+                    <strong>Итоговая стоимость услуг:</strong> {{ total_revenue|floatformat:2 }} BYN
+                </div>
+                {% else %}
+                <p class="text-muted">Клиентов пока нет</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Внешние API{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-cloud"></i> Данные из внешних API</h2>
+
+<div class="row">
+    <!-- Курсы валют -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-money-bill-wave"></i> Курсы валют (НБ РБ)</h5>
+            </div>
+            <div class="card-body">
+                {% if exchange_rates %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Валюта</th>
+                            <th>Курс (BYN)</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rate in exchange_rates %}
+                        <tr>
+                            <td>{{ rate.Cur_Name }}</td>
+                            <td>{{ rate.Cur_OfficialRate|floatformat:4 }}</td>
+                            <td>{{ rate.Date|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">Не удалось загрузить курсы валют</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Погода -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-cloud-sun"></i> Погода в Минске</h5>
+            </div>
+            <div class="card-body">
+                {% if weather %}
+                <div class="text-center">
+                    <h3>{{ weather.current_weather.temperature }}°C</h3>
+                    <p>
+                        <i class="fas fa-wind"></i> Ветер: {{ weather.current_weather.windspeed }} км/ч<br>
+                        <i class="fas fa-compass"></i> Направление: {{ weather.current_weather.winddirection }}°
+                    </p>
+                    <small class="text-muted">Обновлено: {{ weather.current_weather.time }}</small>
+                </div>
+                {% else %}
+                <p class="text-muted">Не удалось загрузить данные о погоде</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Назад к панели управления
+        </a>
+    </div>
+</div>
+{% endblock %}

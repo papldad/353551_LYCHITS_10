@@ -1,9 +1,43 @@
-venv/
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Django
+*.log
+*.pot
 *.pyc
-.env
 db.sqlite3
-logs/
-staticfiles/
 media/
+staticfiles/
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage
+htmlcov/
+.coverage
+*.coverage
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Visual Studio cache
 .vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load form_helpers %}
+
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-list"></i> Наши услуги</h2>
+
+<!-- Фильтры -->
+<form method="get" class="row g-3 mb-4">
+    <!-- Фильтр по отделению -->
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">Все отделения</option>
+            {% for dept in departments %}
+            <option value="{{ dept.id }}" {% is_selected request.GET.category dept.id %}>
+                {{ dept.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="min_price" class="form-control" placeholder="От цены" value="{{ request.GET.min_price }}">
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="max_price" class="form-control" placeholder="До цены" value="{{ request.GET.max_price }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="search" class="form-control" placeholder="Поиск услуги..." value="{{ request.GET.search }}">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-filter"></i> Фильтр
+        </button>
+    </div>
+</form>
+
+<!-- Список услуг -->
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ service.name }}</h5>
+                <p class="card-text">
+                    <strong>Отделение:</strong> {{ service.department.name }}<br>
+                    <strong>Цена:</strong> {{ service.price }} BYN
+                </p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Услуги не найдены.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

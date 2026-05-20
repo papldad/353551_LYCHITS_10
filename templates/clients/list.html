@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Список клиентов{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-users"></i> Клиенты</h2>
+    <a href="{% url 'client_create' %}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Добавить клиента
+    </a>
+</div>
+
+<!-- Поиск -->
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-8">
+        <input type="text" name="search" class="form-control" placeholder="Поиск по ФИО или телефону..." value="{{ request.GET.search }}">
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-search"></i> Поиск
+        </button>
+        <a href="{% url 'client_list' %}" class="btn btn-secondary">
+            <i class="fas fa-redo"></i> Сбросить
+        </a>
+    </div>
+</form>
+
+<!-- Таблица клиентов -->
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>
+                        <a href="?sort=last_name&search={{ request.GET.search }}">Фамилия</a>
+                    </th>
+                    <th>
+                        <a href="?sort=first_name&search={{ request.GET.search }}">Имя</a>
+                    </th>
+                    <th>Отчество</th>
+                    <th>
+                        <a href="?sort=birth_date&search={{ request.GET.search }}">Дата рождения</a>
+                    </th>
+                    <th>Возраст</th>
+                    <th>Телефон</th>
+                    <th>Адрес</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client.last_name }}</td>
+                    <td>{{ client.first_name }}</td>
+                    <td>{{ client.patronymic|default:"-" }}</td>
+                    <td>{{ client.birth_date|date:"d/m/Y" }}</td>
+                    <td>{{ client.age }} лет</td>
+                    <td>{{ client.phone }}</td>
+                    <td>{{ client.address|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'client_update' client.pk %}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'client_delete' client.pk %}" class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted">Клиенты не найдены</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-chart-bar"></i> Статистика медицинского центра</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Текущая дата и время</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    <strong>Локальное время ({{ user_timezone }}):</strong><br>
+                    {{ now|date:"d/m/Y H:i:s" }}
+                </p>
+                <p>
+                    <strong>UTC:</strong><br>
+                    {{ utc_time|date:"d/m/Y H:i:s" }}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>Календарь</h5>
+            </div>
+            <div class="card-body">
+                {{ calendar|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>Статистика продаж</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Общая сумма:</strong> {{ total_sales_sum|floatformat:2 }} BYN</p>
+                <p><strong>Среднее:</strong> {{ sales_stats.mean|floatformat:2 }} BYN</p>
+                <p><strong>Медиана:</strong> {{ sales_stats.median|floatformat:2 }} BYN</p>
+                <p><strong>Мода:</strong> {{ sales_stats.mode|floatformat:2 }} BYN</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h5>Статистика возраста клиентов</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Средний возраст:</strong> {{ age_stats.mean }} лет</p>
+                <p><strong>Медианный возраст:</strong> {{ age_stats.median }} лет</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5>Популярность услуг по отделениям</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Отделение</th>
+                            <th>Количество услуг</th>
+                            <th>Количество продаж</th>
+                            <th>Общий доход</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dept in service_popularity %}
+                        <tr>
+                            <td>{{ dept.name }}</td>
+                            <td>{{ dept.service_count }}</td>
+                            <td>{{ dept.total_sales }}</td>
+                            <td>{{ dept.total_revenue|floatformat:2 }} BYN</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4">Нет данных</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

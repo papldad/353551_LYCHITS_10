@@ -1,0 +1,10 @@
+[run]
+source = medical
+omit =
+    */tests.py
+    */migrations/*
+    */__pycache__/*
+
+[report]
+show_missing = True
+precision = 2

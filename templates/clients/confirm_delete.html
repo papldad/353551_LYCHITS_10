@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление клиента{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Подтверждение удаления</h4>
+            </div>
+            <div class="card-body">
+                <p class="lead">Вы уверены, что хотите удалить клиента?</p>
+                <div class="alert alert-warning">
+                    <strong>{{ client.last_name }} {{ client.first_name }} {{ client.patronymic }}</strong><br>
+                    Телефон: {{ client.phone }}<br>
+                    Дата рождения: {{ client.birth_date|date:"d/m/Y" }}
+                </div>
+                <p class="text-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Это действие нельзя отменить. Все связанные данные также будут удалены.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'client_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Отмена
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
